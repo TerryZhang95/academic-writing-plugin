@@ -22,10 +22,9 @@ The plugin is under active development. Suggestions for additional writing workf
 
 ## Release status
 
-Published client 0.1.14 includes content-guided writing, local text review and client figure records. The compatible guidance service is deployed. Install the latest published release using the methods below.
-
-The source candidate additionally includes literature comparison; it is not yet
-published or deployed. See [implementation and validation status](COMPARISON-STATUS.md).
+Client 0.1.15 adds literature comparison to the writing, review and figure tools.
+The guidance service supports both 0.1.14 and 0.1.15. Check [GitHub Releases](https://github.com/TerryZhang95/academic-writing-plugin/releases/latest)
+for the latest published package. See [comparison features and validation](COMPARISON-STATUS.md).
 
 ## Literature comparison
 
@@ -74,7 +73,7 @@ You can also install the GitHub marketplace source `TerryZhang95/academic-writin
 
 Use this method if you want to manage installation, checks, updates and removal with the included script. It requires Codex CLI. Python 3.11 or newer is recommended.
 
-Download [academic-writing-public-0.1.14.zip](https://github.com/TerryZhang95/academic-writing-plugin/releases/download/v0.1.14/academic-writing-public-0.1.14.zip), extract it, and open a terminal in the extracted `academic-writing` folder.
+Download the ZIP from [the latest release](https://github.com/TerryZhang95/academic-writing-plugin/releases/latest), extract it, and open a terminal in the extracted `academic-writing` folder.
 
 ```sh
 python3 scripts/manage.py install
@@ -88,7 +87,7 @@ py -3 scripts/manage.py install
 py -3 scripts/manage.py check
 ```
 
-A successful check discovers all entrypoints bundled with the installed version and confirms the MCP connection. Published 0.1.14 has nine entries; candidate 0.1.15 has ten, including Literature Comparison. Candidate source is not a published release. Restart Codex and open a new chat after installation.
+A successful check discovers all entrypoints bundled with the installed version and confirms the MCP connection. Version 0.1.14 has nine entries. Version 0.1.15 has ten, including Literature Comparison. Restart Codex and open a new chat after installation.
 
 If Codex CLI is outside your `PATH`, pass its executable with `--codex "/path/to/codex"` or set `CODEX_CLI_PATH`. Quote paths that contain spaces. Install into a regular local folder.
 
@@ -98,7 +97,7 @@ Each guidance request uses the service’s current rules, including requests fro
 
 Ask Codex to use **Academic Writing** and provide the text or files for the task.
 
-The 0.1.15 candidate provides ten skill entrypoints, including Literature Comparison, for section writing, whole-manuscript review, language polishing, schematic figure prompts, reference checks and data plotting. Section-specific guidance covers Introductions, Related Work, Models, Methods/Algorithms and Results.
+Version 0.1.15 provides ten skill entrypoints, including Literature Comparison, for section writing, whole-manuscript review, language polishing, schematic figure prompts, reference checks and data plotting. Section-specific guidance covers Introductions, Related Work, Models, Methods/Algorithms and Results.
 
 For Methods/Algorithms, provide the algorithm steps, inputs, outputs and stopping conditions. The algorithm skill explains the method and checks pseudocode; new blocks use `algorithm` with `algpseudocode`, while existing manuscript packages are preserved. Experimental evaluation stays in Results.
 
@@ -127,9 +126,9 @@ codex plugin add academic-writing@academic-writing-public
 
 ### Python installer
 
-For installations from 0.1.13 or earlier, download and extract the new release, then run the **newly downloaded** `scripts/manage.py update --confirm --expected-version VERSION` against the same Codex home (pass `--home` if you used a custom home). Older installed updaters cannot accept the changed file list. The new manager preserves unrelated settings and restores the previous bundle if its installation check fails.
+To upgrade from 0.1.14 or earlier to 0.1.15, download and extract the new release, then run the **newly downloaded** `scripts/manage.py update --confirm --expected-version 0.1.15` against the same Codex home (pass `--home` if you used a custom home). Older installed updaters cannot accept the changed file list. The new manager preserves unrelated settings and restores the previous bundle if its installation check fails.
 
-Run the installed manager from outside the installation folder. With the default Codex home, its path is `~/.codex/academic-writing-distribution/scripts/manage.py`.
+For subsequent updates, run the installed manager from outside the installation folder. With the default Codex home, its path is `~/.codex/academic-writing-distribution/scripts/manage.py`.
 
 ```sh
 cd ~
@@ -182,7 +181,7 @@ Text-writing tasks send the authorized passage and necessary plan to MCP for tra
 
 The updated client requires the service’s `context_preparation` capability. Light polish also checks the actual draft. Explicit editing limits are preserved; unresolved issues are reported separately from author prose. A passed review covers only the inspected content and does not prove scientific correctness.
 
-For the first managed update from a client without the context files, use `scripts/manage.py update --confirm --expected-version 0.1.14` from the new downloaded bundle. The older updater rejects the expanded inventory. Native installations update through their original Codex installation surface. Released packages remain unchanged.
+For a managed upgrade from 0.1.14 or earlier to 0.1.15, use `python3 scripts/manage.py update --confirm --expected-version 0.1.15` from the newly downloaded 0.1.15 bundle. The older updater rejects the expanded inventory. Native installations update through their original Codex installation surface. Released packages remain unchanged.
 
 ## Local execution and abbreviation review
 

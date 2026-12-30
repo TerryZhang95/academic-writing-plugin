@@ -33,7 +33,7 @@ Text-writing tasks send the authorized passage and necessary plan to MCP for tra
 
 The updated client requires the service’s `context_preparation` capability. Light polish also checks the actual draft. Explicit editing limits are preserved; unresolved issues are reported separately from author prose. A passed review covers only the inspected content and does not prove scientific correctness.
 
-For the first managed update from a client without the context files, use `scripts/manage.py update --confirm --expected-version 0.1.14` from the new downloaded bundle. The older updater rejects the expanded inventory. Native installations update through their original Codex installation surface. Released packages remain unchanged.
+For a managed upgrade from 0.1.14 or earlier to 0.1.15, use `python3 scripts/manage.py update --confirm --expected-version 0.1.15` from the newly downloaded 0.1.15 bundle. The older updater rejects the expanded inventory. Native installations update through their original Codex installation surface. Released packages remain unchanged.
 
 ## Local execution and abbreviation review
 
