@@ -1,9 +1,9 @@
 # Literature comparison implementation status
 
-Client 0.1.15 candidate adds coverage and method comparison tables through the
-academic-literature-comparison-mcp entrypoint. The current published release is
-0.1.14; candidate source availability does not mean the service is deployed or a
-new client release is published. The entrypoint checks both the tool schema and
+Client 0.1.15 adds coverage and method comparison tables through the
+academic-literature-comparison-mcp entrypoint. The compatible guidance service
+is deployed. See [GitHub Releases](https://github.com/TerryZhang95/academic-writing-plugin/releases/latest)
+for published packages. The entrypoint checks both the tool schema and
 an explicit available capability before using the new route.
 
 The plugin includes its public v2 data format, structural validator, deterministic
@@ -30,13 +30,12 @@ interface and execution steps; task-specific guidance is retrieved from the
 service, without a private-library browser or full-guide export.
 
 For a managed upgrade from 0.1.14, use the installer in the newly downloaded
-candidate/release bundle. The old updater deliberately rejects the expanded file
+0.1.15 bundle. The old updater deliberately rejects the expanded file
 inventory. Native App/CLI installations update through their original channel.
 The new installer checks the exact entrypoint set for the installed version, so a
 rollback can validate the previous nine-entrypoint package as well as the new
 ten-entrypoint package. It also checks that comparison helpers match the cached
-plugin files. Published archives remain unchanged. After review, deploy a compatible service
-before publishing the corresponding client.
+plugin files. Published archives remain unchanged.
 
 ## Review fixes — 2026-11-23
 
@@ -55,8 +54,3 @@ separate from structural export. Unbreakable text, oversized floats and missing
 characters are failures requiring adjustment; a zero compiler exit code alone
 does not establish layout acceptance. A dedicated Linux CI job installs LaTeX and
 Poppler and cannot silently skip these compilation regressions.
-
-Installation guidance now distinguishes nine entrypoints in published 0.1.14
-from ten in candidate 0.1.15. The candidate version is unchanged and remains
-unpublished. Scientific assessments, source evidence and private guidance are
-unchanged by these display fixes.
